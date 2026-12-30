@@ -1,7 +1,7 @@
 {
   "name": "homebridge-rgbww-led-controller",
   "displayName": "Homebridge RGBWW LED Controller Plugin",
-  "version": "3.0.0-beta.0",
+  "version": "3.0.0-beta.1",
   "description": "Homebridge plugin exposing ESP RGBWW LED controllers as Matter lights",
   "type": "module",
   "main": "dist/index.js",
