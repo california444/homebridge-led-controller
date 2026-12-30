@@ -117,4 +117,6 @@ npm run build
 
 The `Release` workflow runs on every push to `master`. If the version in `package.json` has no tag yet, it creates the tag with a GitHub release and publishes to npm. Versions with a `-` (e.g. `3.0.0-beta.0`) go to the npm tag `beta`, all others to `latest`.
 
-One-time setup: configure trusted publishing on npmjs.com for `california444/homebridge-led-controller` with the workflow `release.yml` and the environment `npm`, create that environment with a required reviewer, and set the repository variable `NPM_PUBLISH` to `true`.
+Every npm publish waits for approval in the GitHub environment `npm`. An existing tag can be published again with _Run workflow_ on the `Release` workflow.
+
+One-time setup: configure trusted publishing on npmjs.com for `california444/homebridge-led-controller` with the workflow `release.yml` and the environment `npm`.

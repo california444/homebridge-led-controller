@@ -74,11 +74,9 @@ jobs:
     needs: release
     # always(): on workflow_dispatch the release job is skipped, which would
     # otherwise skip this job too.
-    # The job only runs once the repository variable NPM_PUBLISH is set to "true".
     if: >-
       always() &&
       github.repository == 'california444/homebridge-led-controller' &&
-      vars.NPM_PUBLISH == 'true' &&
       (
         (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
         (needs.release.result == 'success' && needs.release.outputs.tag != '')
