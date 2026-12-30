@@ -3,7 +3,7 @@ name: Release
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   # Re-publish an existing tag to npm, e.g. to the beta channel or after a
   # failed publish. Lives in this file because npm trusted publishing is bound
   # to a single workflow filename.
@@ -78,7 +78,7 @@ jobs:
       always() &&
       github.repository == 'california444/homebridge-led-controller' &&
       (
-        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
         (needs.release.result == 'success' && needs.release.outputs.tag != '')
       )
     # Waits for approval by a required reviewer of the "npm" environment.
