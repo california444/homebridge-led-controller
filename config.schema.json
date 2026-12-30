@@ -1,24 +1,57 @@
 {
-    "pluginAlias": "RGBWW-LED-Controller",
-    "pluginType": "accessory",
-    "singular": false,
-    "schema": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "title": "Name",
-          "type": "string",
-          "required": true,
-          "default": "LED-Strip"
-        },
-        "hostName": {
-            "title": "IP Address / Hostname",
-            "type": "string",
-            "required": true,
-            "description": "IP address of the led controller",
-            "default": "192.168.0.100"
+  "pluginAlias": "RGBWW-LED-Controller",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "This plugin exposes the lights via Matter only. Enable Matter for the bridge or child bridge of the plugin.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "required": true,
+        "default": "RGBWW LED Controller"
+      },
+      "devices": {
+        "title": "LED controllers",
+        "type": "array",
+        "items": {
+          "title": "LED controller",
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "required": true
+            },
+            "hostName": {
+              "title": "IP address / host name",
+              "type": "string",
+              "required": true,
+              "description": "Changing it creates a new Matter device. Use a DHCP reservation or a fixed host name.",
+              "placeholder": "192.168.1.50"
+            }
           }
+        }
+      },
+      "transitionMs": {
+        "title": "Fade duration (ms)",
+        "type": "integer",
+        "minimum": 0,
+        "default": 600
+      },
+      "useEventServer": {
+        "title": "Use the event server",
+        "type": "boolean",
+        "description": "Receive changes immediately from TCP port 9090 of the controller. Falls back to polling.",
+        "default": true
+      },
+      "pollIntervalSeconds": {
+        "title": "Poll interval (s)",
+        "type": "integer",
+        "minimum": 10,
+        "default": 300
       }
     }
   }
-  
+}
