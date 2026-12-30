@@ -5,12 +5,26 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 10
+    # One PR for all minor and patch updates: some packages, such as oxlint and
+    # oxlint-tsgolint, only install together. Major updates stay separate PRs.
+    groups:
+      dev:
+        dependency-type: development
+        update-types: [minor, patch]
+      # Groups without applies-to only cover version updates.
+      dev-security:
+        applies-to: security-updates
+        dependency-type: development
+        update-types: [minor, patch]
     ignore:
       # Newer @types/node majors would allow APIs that Node 22 does not have.
       - dependency-name: '@types/node'
-        update-types: [version-update:semver-major]
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
       interval: monthly
     open-pull-requests-limit: 10
+    groups:
+      actions:
+        patterns: ['*']
